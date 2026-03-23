@@ -3,58 +3,255 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Magic E Adventure!</title>
+    <title>Magic E Adventure | קסם ה-E</title>
     <link href="https://fonts.googleapis.com/css2?family=Andika&display=swap" rel="stylesheet">
+    
     <style>
+        :root {
+            --primary: #4a90e2;
+            --secondary: #ff6b6b;
+            --accent: #f8e71c;
+            --bg: #f0f9ff;
+            --white: #ffffff;
+        }
+
         body {
             font-family: 'Andika', sans-serif;
-            background-color: #f0f9ff;
+            background-color: var(--bg);
             color: #333;
-            text-align: center;
             margin: 0;
             padding: 20px;
-        }
-        .container { max-width: 800px; margin: auto; }
-        h1 { color: #ff6b6b; font-size: 3rem; text-shadow: 2px 2px #fff; }
-        
-        /* The Vowel Navigation */
-        .vowel-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-            margin-top: 40px;
-        }
-        .vowel-card {
-            background: white;
-            border: 4px solid #4ecdc4;
-            border-radius: 20px;
-            padding: 30px;
-            font-size: 2.5rem;
-            cursor: pointer;
-            transition: transform 0.2s;
-            box-shadow: 0 8px 0 #45b7af;
-        }
-        .vowel-card:hover { transform: translateY(-5px); }
-        .vowel-card:active { transform: translateY(4px); box-shadow: 0 2px 0 #45b7af; }
-        
-        /* Interactive Section */
-        .word-box {
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
-            gap: 20px;
-            margin-top: 50px;
-            font-size: 2rem;
         }
-        .magic-e { color: #ff6b6b; font-weight: bold; font-size: 3rem; }
-        button.audio-btn {
-            background: #ffe66d;
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 { color: var(--primary); font-size: 2.5rem; margin-bottom: 5px; }
+        .subtitle { font-size: 1.2rem; color: #666; }
+        .hebrew-text { direction: rtl; font-family: sans-serif; color: #555; }
+
+        /* Vowel Selection Grid */
+        .vowel-nav {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .vowel-btn {
+            background: var(--white);
+            border: 3px solid var(--primary);
+            border-radius: 15px;
+            padding: 20px;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 0 var(--primary);
+        }
+
+        .vowel-btn:hover { transform: translateY(-3px); box-shadow: 0 7px 0 var(--primary); }
+        .vowel-btn.active { background: var(--primary); color: white; transform: translateY(2px); box-shadow: none; }
+
+        /* Interaction Zone */
+        .content-card {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 700px;
+            text-align: center;
+        }
+
+        .word-display {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 40px 0;
+        }
+
+        .word-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .word-text { font-size: 3.5rem; letter-spacing: 2px; }
+        .magic-e { color: var(--secondary); font-weight: bold; }
+
+        .audio-btn {
+            background: var(--accent);
             border: none;
             border-radius: 50%;
-            width: 50px;
-            height: 50px;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
             cursor: pointer;
-            font-size: 1.2rem;
+            box-shadow: 0 4px 0 #d4c514;
+        }
+
+        .audio-btn:active { transform: translateY(2px); box-shadow: none; }
+
+        /* Game Section */
+        .game-area {
+            background: #eef2f3;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border: 2px dashed #ccc;
+        }
+
+        .drop-zone {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            border: 3px dashed var(--secondary);
+            vertical-align: middle;
+            border-radius: 10px;
+            line-height: 60px;
+            font-size: 2.5rem;
+        }
+
+        .draggable-e {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: grab;
+            font-size: 2rem;
+            margin-top: 20px;
+        }
+
+        /* Action Buttons */
+        .actions { margin-top: 30px; display: flex; gap: 10px; justify-content: center; }
+        .action-btn {
+            padding: 12px 25px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        .btn-print { background: #4caf50; color: white; }
+
+        /* Print Specific CSS */
+        @media print {
+            .vowel-nav, .audio-btn, .actions, .draggable-e, .subtitle, .hebrew-text { display: none; }
+            body { background: white; }
+            .content-card { box-shadow: none; border: 1px solid black; width: 100%; }
+            .word-text { font-size: 2rem; }
         }
     </style>
 </head>
+<body>
+
+    <div class="header">
+        <h1>✨ Magic 'e' Adventure ✨</h1>
+        <p class="subtitle">Watch the letter <b>e</b> change the sound!</p>
+        <p class="hebrew-text">בואו נראה איך האות e הקסומה משנה את הצליל!</p>
+    </div>
+
+    <div class="vowel-nav">
+        <button class="vowel-btn" onclick="setupVowel('a')">a</button>
+        <button class="vowel-btn" onclick="setupVowel('i')">i</button>
+        <button class="vowel-btn" onclick="setupVowel('o')">o</button>
+        <button class="vowel-btn" onclick="setupVowel('u')">u</button>
+    </div>
+
+    <div class="content-card" id="main-content" style="display:none;">
+        <h2 id="vowel-header">Vowel A</h2>
+
+        <div class="word-display">
+            <div class="word-unit">
+                <span class="word-text" id="short-text">Cap</span>
+                <button class="audio-btn" onclick="speak('short')">🔊</button>
+            </div>
+            
+            <span style="font-size: 2rem;">➡️</span>
+
+            <div class="word-unit">
+                <span class="word-text"><span id="long-text">Cap</span><span class="magic-e">e</span></span>
+                <button class="audio-btn" onclick="speak('long')">🔊</button>
+            </div>
+        </div>
+
+        <div class="game-area">
+            <h3>Game: Add the Magic E!</h3>
+            <p>Drag the <b>e</b> to the box to make a new word.</p>
+            <div style="font-size: 2.5rem;">
+                <span id="game-word">Can</span><div class="drop-zone" id="drop-zone" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+            </div>
+            <div class="draggable-e" draggable="true" ondragstart="drag(event)" id="drag-e">e</div>
+        </div>
+
+        <div class="actions">
+            <button class="action-btn btn-print" onclick="window.print()">🖨️ Print Practice Sheet</button>
+            <button class="action-btn" style="background:#ddd" onclick="location.reload()">🏠 Home</button>
+        </div>
+    </div>
+
+    <script>
+        const vowelData = {
+            'a': { short: 'Cap', long: 'Cape', game: 'Can', result: 'Cane' },
+            'i': { short: 'Fin', long: 'Fine', game: 'Pin', result: 'Pine' },
+            'o': { short: 'Hop', long: 'Hope', game: 'Not', result: 'Note' },
+            'u': { short: 'Cub', long: 'Cube', game: 'Tub', result: 'Tube' }
+        };
+
+        let currentVowel = 'a';
+
+        function setupVowel(v) {
+            currentVowel = v;
+            document.getElementById('main-content').style.display = 'block';
+            document.getElementById('vowel-header').innerText = `Vowel ${v.toUpperCase()}`;
+            document.getElementById('short-text').innerText = vowelData[v].short;
+            document.getElementById('long-text').innerText = vowelData[v].short; // Prefix
+            document.getElementById('game-word').innerText = vowelData[v].game;
+            
+            // Reset game
+            document.getElementById('drop-zone').innerText = "";
+            
+            // Highlight active button
+            document.querySelectorAll('.vowel-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.innerText === v) btn.classList.add('active');
+            });
+        }
+
+        function speak(type) {
+            const word = type === 'short' ? vowelData[currentVowel].short : vowelData[currentVowel].long;
+            const msg = new SpeechSynthesisUtterance(word);
+            msg.lang = 'en-US';
+            msg.rate = 0.7; // Slow for kids
+            window.speechSynthesis.speak(msg);
+        }
+
+        // Drag and Drop Logic
+        function allowDrop(ev) { ev.preventDefault(); }
+        function drag(ev) { ev.dataTransfer.setData("text", ev.target.id); }
+        function drop(ev) {
+            ev.preventDefault();
+            document.getElementById('drop-zone').innerText = "e";
+            document.getElementById('drop-zone').style.color = "#ff6b6b";
+            
+            // Play the "Long" sound as a reward
+            setTimeout(() => {
+                const msg = new SpeechSynthesisUtterance(vowelData[currentVowel].result);
+                msg.lang = 'en-US';
+                window.speechSynthesis.speak(msg);
+                alert("Magic! " + vowelData[currentVowel].game + " becomes " + vowelData[currentVowel].result + "!");
+            }, 300);
+        }
+    </script>
+</body>
+</html>
